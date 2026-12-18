@@ -32,8 +32,8 @@ Edit `PRSice2_parameters_combinations.ini` to match your environment, datasets, 
 
 ```ini
 [PATHS]
-prsice2 = /home//programs/PRSice2/PRSice_linux
-ld_file = /home/AFRICA_All_CHR_only_SNVs_dbSNP
+prsice2 = /home/programs/PRSice2/PRSice_linux
+ld_file = /home/LD_ToSet1_All_CHR_only_SNVs_dbSNP
 pheno_file = /home/covar_PRS.tsv
 output_folder = /home/Set1
 
@@ -42,7 +42,7 @@ names = Set1_test
 #bfile target data
 targets =/home/Set1_All_Chr_merged_filtered_harmonized
 #gwas correspondting to the targed data
-gwas_bases = /home/Set1_merged_sumstats.txt
+gwas_bases = /home/Sumstat_ToSet1_merged_sumstats.txt
 
 [COLUMNS]
 a1 = effect_allele
@@ -53,6 +53,7 @@ pheno = status
 pvalue = p-value
 beta = beta
 rsid = rsid
+#you can leave it blank cov_factor and covariates if you don't want to use this infos
 cov_factor = SEX
 covariates = AGE,SEX,@PC[1-10]
 binary_trait = T
