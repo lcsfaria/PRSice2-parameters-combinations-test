@@ -32,15 +32,17 @@ Edit `PRSice2_parameters_combinations.ini` to match your environment, datasets, 
 
 ```ini
 [PATHS]
-prsice2 = /path/to/PRSice2/PRSice_linux
-ld_file = /path/to/LD_panel_prefix
-pheno_file = /path/to/pheno_and_covar.tsv
-output_folder = /path/to/output_dir/
+prsice2 = /home//programs/PRSice2/PRSice_linux
+ld_file = /home/AFRICA_All_CHR_only_SNVs_dbSNP
+pheno_file = /home/covar_PRS.tsv
+output_folder = /home/Set1
 
 [DATASETS]
-names = AFR_test
-targets = /path/to/AFR_All_Chr_merged_filtered_harmonized
-gwas_bases = /path/to/AFR_merged_sumstats.txt
+names = Set1_test
+#bfile target data
+targets =/home/Set1_All_Chr_merged_filtered_harmonized
+#gwas correspondting to the targed data
+gwas_bases = /home/Set1_merged_sumstats.txt
 
 [COLUMNS]
 a1 = effect_allele
@@ -59,13 +61,14 @@ binary_trait = T
 threads = 10
 seed = 11
 
-[GRID]
+[GRID] 
+#to indicatin if is OR or Beta (logOR)
 logOR = True
 scores = sum, avg, std, con-std
-# To use PRSice-2's default --missing behavior, pass "default"
-missings = default, set_zero, center
-clump_kbs = 250kb, 100kb
-clump_r2s = 0.500000, 0.200000
+#to run --missing default,you shou pass "default" 
+missings = default,set_zero, center
+clump_kbs = 250kb,100kb
+clump_r2s = 0.500000,0.200000
 base_mafs = EAF:0.005
 mafs = 0.005
 ld_mafs = 0.005
