@@ -6,15 +6,72 @@ PRSice-2 offers numerous parameters that should be tuned according to your datas
 
 - `PRSice2_parameters_combinations.py` – Main script that generates parameter combinations and runs PRSice-2.
 - `PRSice2_parameters_combinations.ini` – Configuration file where you define paths, input files, and the parameter grid to be tested.
+- `environment.yml` – Conda environment specification with all required dependencies.
 
 ## Prerequisites
 
-- Python 3.x
+- Python 3.x (or Conda)
 - [PRSice-2](https://choishingwan.github.io/PRSice/) installed and accessible
 
-## Environment Installation
+## Environment Installation with conda
 
+Create and activate the Conda environment:
+
+```bash
 conda env create -f environment.yml
 conda activate prs_env
+```
 
-   
+## Configuration (`.ini` file)
+
+Edit `PRSice2_parameters_combinations.ini` to match your environment, datasets, and desired parameter grid.
+
+> **Note on multiple datasets:** You can test more than one dataset at the same time as long as they share the same LD panel. To do so, provide comma-separated values in `names`, `targets`, and `gwas_bases` in the **exact same order**.
+
+```ini
+[PATHS]
+prsice2 = /path/to/PRSice2/PRSice_linux
+ld_file = /path/to/LD_panel_prefix
+pheno_file = /path/to/pheno_and_covar.tsv
+output_folder = /path/to/output_dir/
+
+[DATASETS]
+names = AFR_test
+targets = /path/to/AFR_All_Chr_merged_filtered_harmonized
+gwas_bases = /path/to/AFR_merged_sumstats.txt
+
+[COLUMNS]
+a1 = effect_allele
+a2 = other_allele
+bp = pos
+chr = chr
+pheno = status
+pvalue = p-value
+beta = beta
+rsid = rsid
+cov_factor = SEX
+covariates = AGE,SEX,@PC[1-10]
+binary_trait = T
+
+[PARAMS]
+threads = 10
+seed = 11
+
+[GRID]
+logOR = True
+scores = sum, avg, std, con-std
+# To use PRSice-2's default --missing behavior, pass "default"
+missings = default, set_zero, center
+clump_kbs = 250kb, 100kb
+clump_r2s = 0.500000, 0.200000
+base_mafs = EAF:0.005
+mafs = 0.005
+ld_mafs = 0.005
+lowers = 0
+uppers = 0.5
+intervals = 5e-06
+num_autos = 22
+perms = 10000
+prevalences = 0.005
+# PRSice-2 evaluates all bar_levels simultaneously, so these are not tested individually
+bar_levels = 0.001,0.05,0.1,0.2,0.3
