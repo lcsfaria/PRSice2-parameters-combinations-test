@@ -28,6 +28,8 @@ Edit `PRSice2_parameters_combinations.ini` to match your environment, datasets, 
 
 > **Note on multiple datasets:** You can test more than one dataset at the same time as long as they share the same LD panel. To do so, provide comma-separated values in `names`, `targets`, and `gwas_bases` in the **exact same order**.
 
+> `[GRID]` combinations:** Every parameter listed in `[GRID]` (except `bar_levels`) is tested independently across all possible combinations. Each value will generate a separate PRSice-2 run combined with all other parameter values in the grid. `bar_levels` is passed as a single list to PRSice-2, since PRSice-2 evaluates all bar levels simultaneously within each run.
+
 ```ini
 [PATHS]
 prsice2 = /path/to/PRSice2/PRSice_linux
@@ -74,4 +76,13 @@ num_autos = 22
 perms = 10000
 prevalences = 0.005
 # PRSice-2 evaluates all bar_levels simultaneously, so these are not tested individually
-bar_levels = 0.001,0.05,0.1,0.2,0.3
+bar_levels = 0.001,0.05,0.1,0.2,0.3,0.4,0.5,1
+```
+
+## Usage
+
+After configuring the `.ini` file and activating the environment, run:
+
+```bash
+python PRSice2_parameters_combinations.py
+```
